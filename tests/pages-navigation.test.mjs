@@ -63,9 +63,11 @@ test("workshop links to a standalone conference preview with local portraits", a
   assert.match(html, /assets\/anativeWorkshop-[^" ]+\.js/);
   assert.match(html, /ANative 2026 Workshop/);
   assert.match(legacy, /url=anative-2026-workshop\.html/);
-  for (const name of ["Zaiqiao Meng", "Iadh Ounis", "Ke Yuan", "Zhaochun Ren", "Xi Zhang", "Zhaohan Meng", "Qiang Zhang", "Fajie Yuan", "Peijie Zhou", "Zhikang Wang", "Xiao Wang", "Siwei Liu", "Haibin Ling"]) {
+  for (const name of ["Zaiqiao Meng", "Iadh Ounis", "Ke Yuan", "Zhaochun Ren", "Xi Zhang", "Zhaohan Meng", "Qiang Zhang", "Fajie Yuan", "Peijie Zhou", "Zhikang Wang", "Xiao Wang", "Haibin Ling"]) {
     assert.ok(conference.includes(name), `${name} appears on the conference page`);
   }
+  assert.doesNotMatch(conference, /Siwei Liu|刘思危/);
+  assert.match(page, /nameEn:"Siwei Liu"/);
   assert.match(conference, /The programme and presentation details will be announced when confirmed/);
   assert.match(conference, /name: "Zaiqiao Meng", nameZh: "蒙在桥"/);
   assert.match(conference, /<h3 className="conference-speaker-label">\{t\("Invited Speakers", "特邀报告嘉宾"\)\}<\/h3>/);
@@ -109,7 +111,7 @@ test("navigation highlighting and page entry motion are available", () => {
   assert.match(page, /window\.scrollTo\(\{top:0,behavior:"smooth"\}\)/);
 });
 
-test("portrait imagery is reduced without changing the team content", async () => {
+test("team portraits use compact sizing and available images", async () => {
   assert.match(page, /Portrait of \$\{m\.nameEn\}/);
   const teamStyles = await readFile(new URL("../app/team.css", import.meta.url), "utf8");
   assert.match(teamStyles, /width: 96px/);

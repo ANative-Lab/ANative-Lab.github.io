@@ -95,14 +95,6 @@ const people = [
     photo: "/conference/xiao-wang.jpg", url: "https://saids.uibe.edu.cn/szdw/zzjs/rgznx/bbcda9b87835473c834d39bd0bb39849.htm",
   },
   {
-    name: "Siwei Liu", nameZh: "刘思危",
-    title: "Assistant Professor, University of Aberdeen",
-    titleZh: "阿伯丁大学助理教授",
-    bio: "Studies LLM multi-agent collaboration and biomedical graph learning.",
-    bioZh: "研究大语言模型多智能体协作与生物医学图学习。",
-    photo: "/team/siwei.webp", url: "https://tedsiweiliu.github.io/",
-  },
-  {
     name: "Haibin Ling", nameZh: "凌海滨",
     title: "Chair Professor · IEEE Fellow, Westlake University",
     titleZh: "西湖大学讲席教授、IEEE Fellow",
