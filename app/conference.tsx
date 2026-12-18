@@ -4,16 +4,11 @@ import { useEffect, useState } from "react";
 import "./conference.css";
 
 const registrationUrl = "https://www.wjx.top/vm/tN65GTj.aspx";
+const handbookUrl = "/conference/ANative-Workshop-2026-Handbook.pdf";
+const venueEn = "Room 1028, School of Computer Science and Technology, Huazhong University of Science and Technology, Wuhan";
+const venueZh = "华中科技大学计算机科学与技术学院 1028 会议室，武汉";
 
 const people = [
-  {
-    name: "Zaiqiao Meng", nameZh: "蒙在桥",
-    title: "Professor, Huazhong University of Science and Technology",
-    titleZh: "华中科技大学教授",
-    bio: "Researches LLM agents, multi-agent collaboration, self-evolution, and systems for autonomous scientific discovery.",
-    bioZh: "研究大语言模型智能体、多智能体协同与自进化，以及面向自主科学发现的智能系统。",
-    photo: "/team/zaiqiao.webp", url: "https://mengzaiqiao.howone.app/",
-  },
   {
     name: "Iadh Ounis", nameZh: "Iadh Ounis",
     title: "Head of School of Computing Science · Professor of Information Retrieval, University of Glasgow",
@@ -55,14 +50,6 @@ const people = [
     photo: "/conference/zhaohan-meng.jpg", url: "https://zhaohanm.github.io/",
   },
   {
-    name: "Qiang Zhang", nameZh: "张强",
-    title: "Assistant Professor, Zhejiang University",
-    titleZh: "浙江大学国际联合学院长聘教轨助理教授",
-    bio: "Studies large models, agents, knowledge graphs, and AI for molecular and protein research.",
-    bioZh: "研究大模型、智能体、知识图谱，以及面向分子与蛋白质研究的人工智能。",
-    photo: "/conference/qiang-zhang.jpg", url: "https://person.zju.edu.cn/zhangqiang",
-  },
-  {
     name: "Fajie Yuan", nameZh: "原发杰",
     title: "Assistant Professor, Westlake University",
     titleZh: "西湖大学助理教授",
@@ -87,12 +74,12 @@ const people = [
     photo: "/conference/zhikang-wang.jpg", url: "https://faculty.fudan.edu.cn/WangZhikang/zh_CN/index.htm#skxx",
   },
   {
-    name: "Xiao Wang", nameZh: "王晓",
-    title: "Lecturer, University of International Business and Economics",
-    titleZh: "对外经济贸易大学讲师",
-    bio: "Works on information retrieval, retrieval-augmented generation, and natural language processing.",
-    bioZh: "研究智能信息检索、检索增强生成与自然语言处理。",
-    photo: "/conference/xiao-wang.jpg", url: "https://saids.uibe.edu.cn/szdw/zzjs/rgznx/bbcda9b87835473c834d39bd0bb39849.htm",
+    name: "Lei Zhang", nameZh: "张磊",
+    title: "Professor of Trustworthy Systems, University of Glasgow",
+    titleZh: "格拉斯哥大学可信系统教授",
+    bio: "Studies trustworthy connected systems, distributed consensus, and collaboration among autonomous agents.",
+    bioZh: "研究可信互联系统、分布式共识及自主智能体协作。",
+    photo: "/conference/lei-zhang.png", url: undefined,
   },
   {
     name: "Haibin Ling", nameZh: "凌海滨",
@@ -130,6 +117,29 @@ const themes = [
   { title: "Experiments and evidence", titleZh: "实验与证据验证" },
 ] as const;
 
+const morningAgenda = [
+  { time: "08:30–09:00", en: "Registration, group photo and poster viewing", zh: "签到、合影与海报交流" },
+  { time: "09:00–09:15", en: "Opening and introduction to ANative", zh: "开幕及 ANative 介绍", speaker: "Zaiqiao Meng", speakerZh: "蒙在桥" },
+  { time: "09:15–10:00", en: "Will We All Soon Have a Personal AI Investment Advisor? From Recommendation to Human-AI Collaboration", zh: "我们是否即将拥有个人 AI 投资顾问？从推荐到人机协作", speaker: "Iadh Ounis", speakerZh: "Iadh Ounis" },
+  { time: "10:00–10:40", en: "Building and Adapting Virtual Cell Dynamical Models with CellCompass", zh: "利用 CellCompass 构建与适配虚拟细胞动力学模型", speaker: "Peijie Zhou", speakerZh: "周沛劼" },
+  { time: "10:40–11:00", en: "Tea break", zh: "茶歇" },
+  { time: "11:00–11:40", en: "From Connected Agents to Collective Decisions: Consensus, Coordination, and Collective Intelligence", zh: "从互联智能体到集体决策：共识、协调与群体智能", speaker: "Lei Zhang", speakerZh: "张磊" },
+  { time: "11:40–12:10", en: "Dive into RSI: How AI Learns to Improve Itself", zh: "深入 RSI：AI 如何学会改进自己", speaker: "Xi Zhang", speakerZh: "张曦" },
+  { time: "12:10–13:30", en: "Lunch", zh: "午餐" },
+] as const;
+
+const afternoonAgenda = [
+  { time: "13:30–14:15", en: "CV4Science: Applications of Computer Vision in Scientific Exploration", zh: "CV4Science：计算机视觉在科学探索中的应用", speaker: "Haibin Ling", speakerZh: "凌海滨" },
+  { time: "14:15–14:55", en: "Natural-Language-Guided Protein Search and Design", zh: "自然语言引导的蛋白质搜索与设计", speaker: "Fajie Yuan", speakerZh: "原发杰" },
+  { time: "14:55–15:35", en: "Learning the Language of Tissue Without Labels: From H&E to Multiplex Imaging to AI Agents", zh: "无标注学习组织的语言：从 H&E、多重成像到 AI 智能体", speaker: "Ke Yuan", speakerZh: "袁可" },
+  { time: "15:35–15:55", en: "Tea break", zh: "茶歇" },
+  { time: "15:55–16:30", en: "Bridging 2D and 3D: AI-Driven Integration and Reconstruction of Spatial Multi-omics", zh: "从二维到三维：空间多组学智能整合与重建", speaker: "Zhikang Wang", speakerZh: "王智康" },
+  { time: "16:30–17:05", en: "Agentic Information Retrieval", zh: "智能体信息检索", speaker: "Zhaochun Ren", speakerZh: "任昭春" },
+  { time: "17:05–17:35", en: "How Biomedical Agents Reason Through Multi-Hop Retrieval and Multi-Turn Medical Dialogue", zh: "生物医学智能体如何推理：从多跳证据检索到多轮医疗问答", speaker: "Zhaohan Meng", speakerZh: "孟昭含" },
+  { time: "17:35–17:55", en: "OptHarness: A New Open-Source Framework for Agent Harness Generation and Evolution", zh: "OptHarness：面向智能体 Harness 自动生成与进化的全新开源框架", speaker: "Jinyuan Fang", speakerZh: "房锦源", release: true },
+  { time: "17:55–18:00", en: "Closing remarks", zh: "闭幕致辞", speaker: "Zaiqiao Meng", speakerZh: "蒙在桥" },
+] as const;
+
 export default function Conference() {
   const [zh, setZh] = useState(false);
 
@@ -161,16 +171,16 @@ export default function Conference() {
       <section className="conference-hero" aria-labelledby="conference-title">
         <div className="conference-hero-content">
           <p className="conference-edition">ANative Lab · 2026</p>
-          <h1 id="conference-title">{zh ? <>ANative <span>学术研讨会</span></> : "ANative Workshop"}</h1>
-          <p className="conference-hero-theme">{t("Agent-Native Research: Multi-Agent Collaboration for Scientific Discovery", "智能体原生科研：多智能体协同与科学发现")}</p>
-          <a className="conference-hero-link" href="#people">{t("Meet the participants", "了解参会人员")}</a>
+          <h1 id="conference-title">{zh ? <>ANative <span>学术研讨会 2026</span></> : "ANative Workshop 2026"}</h1>
+          <p className="conference-hero-theme">{t("Agent-Native Research: Multi-Agent Collaboration and Scientific Discovery", "智能体原生科研：多智能体协同与科学发现")}</p>
+          <a className="conference-hero-link" href="#programme">{t("View the programme", "查看会议议程")}</a>
         </div>
       </section>
 
       <section className="conference-facts" aria-label={t("Workshop information", "研讨会信息")}>
-        <div><dt>{t("Date", "日期")}</dt><dd>{t("21 December 2026", "2026年12月21日")}</dd></div>
-        <div><dt>{t("Venue", "地点")}</dt><dd>{t("Huazhong University of Science and Technology, Wuhan", "华中科技大学，武汉")}</dd></div>
-        <div><dt>{t("Format", "形式")}</dt><dd>{t("Academic workshop", "学术研讨会")}</dd></div>
+        <div><dt>{t("Date & time", "日期与时间")}</dt><dd>{t("21 December 2026 · 08:30–18:00", "2026年12月21日 · 08:30–18:00")}</dd></div>
+        <div><dt>{t("Venue", "地点")}</dt><dd>{t(venueEn, venueZh)}</dd></div>
+        <div><dt>{t("Programme", "议程")}</dt><dd>{t("10 invited talks · Open-source release", "10 场特邀报告 · 开源项目发布")}</dd></div>
         <div><dt>{t("Registration", "报名")}</dt><dd><a className="conference-registration-link" href={registrationUrl} target="_blank" rel="noopener noreferrer">{t("Register now", "立即报名")}</a></dd></div>
       </section>
 
@@ -179,15 +189,15 @@ export default function Conference() {
           <h2 id="conference-overview-title">{t("Research focus", "会议主题")}</h2>
         </div>
         <div className="conference-overview-body">
-          <p>{t("How can agents acquire scientific knowledge, reason together, and carry out research that produces evidence? This workshop brings those questions into one conversation, from information systems to real scientific practice.", "智能体如何获取科学知识、协同推理，并完成能产生证据的科研任务？本次研讨会把信息系统与真实科研实践中的问题放到同一场对话中。")}</p>
+          <p>{t("ANative Workshop 2026 brings together researchers in computing and the life sciences for ten invited talks, an open-source project release, and academic exchange. The programme connects advances in AI agents with practical questions in information retrieval, virtual cells, protein design, spatial multi-omics, and scientific imaging.", "ANative Workshop 2026 汇聚计算机与生命科学领域的研究者，安排十场特邀报告、开源项目发布及学术交流，探讨信息检索、虚拟细胞、蛋白质设计、空间多组学与科学成像等方向中的智能体研究。")}</p>
           <ul className="conference-theme-list">{themes.map(theme => <li key={theme.title}>{zh ? theme.titleZh : theme.title}</li>)}</ul>
         </div>
       </section>
 
       <section className="conference-people" id="people" aria-labelledby="conference-people-title">
         <div className="conference-people-intro">
-          <h2 id="conference-people-title">{t("Organizer & Participants", "组织方与参会人员")}</h2>
-          <p>{t("The programme and presentation details will be announced when confirmed.", "具体议程与报告信息确认后公布。")}</p>
+          <h2 id="conference-people-title">{t("Organizer & Speakers", "主办方与报告嘉宾")}</h2>
+          <p>{t("Ten invited talks across agent systems and scientific discovery.", "十场特邀报告，连接智能体系统与科学发现。")}</p>
         </div>
         <div className="conference-organizer">
           <img src="/brand/anative-mark.png" width="58" height="58" alt="" />
@@ -200,34 +210,38 @@ export default function Conference() {
         <h3 className="conference-speaker-label">{t("Invited Speakers", "特邀报告嘉宾")}</h3>
         <div className="conference-people-list">
           {orderedPeople.map(person => <article className="conference-person" key={person.name}>
-            <img className="conference-person-photo" src={person.photo} width="112" height="112" alt={t(`Portrait of ${person.name}`, `${person.nameZh}的照片`)} loading="lazy" />
+            {person.photo ? <img className="conference-person-photo" src={person.photo} width="112" height="112" alt={t(`Portrait of ${person.name}`, `${person.nameZh}的照片`)} loading="lazy" /> : <div className="conference-person-photo conference-person-initials" aria-hidden="true">LZ</div>}
             <div className="conference-person-info">
               <div className="conference-person-heading">
-                <h3><a href={person.url} target="_blank" rel="noopener noreferrer">{zh ? person.nameZh : person.name}</a></h3>
+                <h3>{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer">{zh ? person.nameZh : person.name}</a> : zh ? person.nameZh : person.name}</h3>
               </div>
               <p className="conference-person-title">{zh ? person.titleZh : person.title}</p>
               <p className="conference-person-bio">{zh ? person.bioZh : person.bio}</p>
             </div>
           </article>)}
         </div>
+        <div className="conference-release-speaker">
+          <img src="/team/jinyuan.webp" width="64" height="64" alt={t("Portrait of Jinyuan Fang", "房锦源的照片")} loading="lazy" />
+          <div><span>{t("Open-source project release", "开源项目发布")}</span><strong>{t("Jinyuan Fang · OptHarness", "房锦源 · OptHarness")}</strong><p className="conference-release-title">{t("PhD student in Computing Science at the University of Glasgow", "格拉斯哥大学计算机科学博士研究生")}</p><p>{t("A framework for automatic generation and evolution of agent harnesses.", "面向智能体 Harness 自动生成与进化的开源框架。")}</p></div>
+        </div>
       </section>
 
       <section className="conference-programme" id="programme" aria-labelledby="conference-programme-title">
-        <div>
-          <p className="conference-kicker">{t("Programme", "会议议程")}</p>
-          <h2 id="conference-programme-title">{t("A focused conversation, with the details to follow.", "聚焦核心问题，详细议程随后公布。")}</h2>
-        </div>
-        <div className="conference-programme-note">
-          <span>{t("Coming soon", "即将公布")}</span>
-          <p>{t("The final schedule, talks, and session information will be added here once confirmed.", "正式时间表、报告题目和分会信息确认后，将在这里更新。")}</p>
-        </div>
+        <div className="conference-programme-heading"><div><p className="conference-kicker">{t("Programme", "会议议程")}</p><h2 id="conference-programme-title">{t("The day's programme", "当日议程")}</h2></div><a href={handbookUrl} download>{t("Download the handbook (PDF)", "下载会议手册（PDF）")}</a></div>
+        {[{ en: "Morning session", zh: "上午场", entries: morningAgenda }, { en: "Afternoon session", zh: "下午场", entries: afternoonAgenda }].map(session => <div className="conference-session" key={session.en}>
+          <h3>{zh ? session.zh : session.en}</h3>
+          <ol>{session.entries.map(item => <li className={`conference-agenda-row${"release" in item ? " is-release" : ""}`} key={item.time}>
+            <time>{item.time}</time><div><strong>{zh ? item.zh : item.en}</strong>{"speaker" in item && <span>{zh ? item.speakerZh : item.speaker}</span>}</div>
+          </li>)}</ol>
+        </div>)}
+        <p className="conference-programme-footnote">{t("Talk times include Q&A. Full abstracts and speaker introductions are in the handbook.", "报告时段均含问答。完整摘要和嘉宾简介见会议手册。")}</p>
       </section>
 
       <section className="conference-attend" id="attend" aria-labelledby="conference-attend-title">
         <div className="conference-attend-title"><p>{t("Attend", "参会")}</p><h2 id="conference-attend-title">{t("Plan to join the conversation.", "期待与你现场交流。")}</h2><p>{t("Complete the registration form to join us.", "填写报名表，预约参会。")}</p><a className="conference-registration-button" href={registrationUrl} target="_blank" rel="noopener noreferrer">{t("Register for the workshop", "报名参加研讨会")}</a></div>
         <dl className="conference-attend-facts">
-          <div><dt>{t("Date", "日期")}</dt><dd>{t("21 December 2026", "2026年12月21日")}</dd></div>
-          <div><dt>{t("Venue", "地点")}</dt><dd>{t("Huazhong University of Science and Technology, Wuhan", "华中科技大学，武汉")}</dd></div>
+          <div><dt>{t("Date & time", "日期与时间")}</dt><dd>{t("21 December 2026 · 08:30–18:00", "2026年12月21日 · 08:30–18:00")}</dd></div>
+          <div><dt>{t("Venue", "地点")}</dt><dd>{t(venueEn, venueZh)}</dd></div>
           <div><dt>{t("Contact", "联系")}</dt><dd><a className="conference-contact-link" href="mailto:2026612226@hust.edu.cn">2026612226@hust.edu.cn</a></dd></div>
         </dl>
       </section>
@@ -235,7 +249,7 @@ export default function Conference() {
 
     <footer className="conference-footer">
       <span>ANative Lab</span>
-      <p>{t("Agent-Native Research: Multi-Agent Collaboration for Scientific Discovery", "智能体原生科研：多智能体协同与科学发现")}</p>
+      <p>{t("Agent-Native Research: Multi-Agent Collaboration and Scientific Discovery", "智能体原生科研：多智能体协同与科学发现")}</p>
       <a href="/index.html">{t("Return to ANative Lab", "返回 ANative Lab 首页")}</a>
     </footer>
   </div>;
