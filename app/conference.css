@@ -52,6 +52,7 @@ body{margin:0;background:#f8faf7}
 .conference-people-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;border-top:0}
 .conference-person{display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;min-width:0;padding:18px 0;border-bottom:1px solid #c6d6ca}
 .conference-person-photo{display:block;width:96px;height:96px;border-radius:4px;object-fit:cover;object-position:center 25%;background:#dce6de}
+.conference-person-initials{display:grid;place-items:center;background:#d5e4d9;color:#28573e;font:600 28px/1 "Space Grotesk",Arial,sans-serif}
 .conference-person-info{min-width:0}
 .conference-person-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 15px}
 .conference-person h3{margin:0;font:600 21px/1.25 "Space Grotesk",Arial,sans-serif}
@@ -60,12 +61,29 @@ body{margin:0;background:#f8faf7}
 .conference-person-secondary{margin:2px 0 0;color:#638071;font-size:12px}
 .conference-person-title{margin:8px 0 0;color:#2b503e;font-size:13px;font-weight:700;line-height:1.5}
 .conference-person-bio{max-width:870px;margin:7px 0 0;color:#4e695a;font-size:14px;line-height:1.55}
-.conference-programme{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:50px;padding:46px max(32px,calc((100vw - 1200px)/2)) 50px;background:#f8faf7;border-top:1px solid var(--conf-line)}
+.conference-release-speaker{display:flex;align-items:center;gap:16px;margin-top:26px;padding:17px 20px;border-left:4px solid #2e704e;background:#dcebe0}
+.conference-release-speaker img{width:64px;height:64px;flex:none;border-radius:4px;object-fit:cover}
+.conference-release-speaker span,.conference-release-speaker strong{display:block}
+.conference-release-speaker span{color:#397354;font-size:11px;font-weight:700}
+.conference-release-speaker strong{margin-top:4px;font-size:17px}
+.conference-release-speaker .conference-release-title{margin-top:4px;color:#2b503e;font-size:12px;font-weight:700}
+.conference-release-speaker p{margin:4px 0 0;color:#4e695a;font-size:13px;line-height:1.45}
+.conference-programme{padding:42px max(32px,calc((100vw - 1200px)/2)) 48px;background:#f8faf7;border-top:1px solid var(--conf-line)}
+.conference-programme-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.conference-programme-heading>a{color:#236644;font-size:13px;font-weight:700;text-underline-offset:3px}
 .conference-kicker{margin:0 0 13px;color:#b45c3a;font-size:13px;font-weight:700}
-.conference-programme h2{max-width:560px;margin:0;font:600 30px/1.25 "Space Grotesk",Arial,sans-serif}
-.conference-programme-note{align-self:end;padding:20px 0 3px;border-top:1px solid var(--conf-line)}
-.conference-programme-note span{color:#a55e3e;font-size:12px;font-weight:700}
-.conference-programme-note p{max-width:440px;margin:9px 0 0;color:#567063;font-size:14px;line-height:1.65}
+.conference-programme h2{margin:0;font:600 30px/1.25 "Space Grotesk",Arial,sans-serif}
+.conference-session{border-top:2px solid #a9c5af}
+.conference-session+.conference-session{margin-top:24px}
+.conference-session h3{margin:0;padding:11px 0;color:#174a35;font-size:16px}
+.conference-session ol{margin:0;padding:0;list-style:none}
+.conference-agenda-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:12px 0;border-top:1px solid var(--conf-line)}
+.conference-agenda-row time{color:#397354;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.conference-agenda-row>div{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:baseline}
+.conference-agenda-row strong{font-size:14px;font-weight:600;line-height:1.45}
+.conference-agenda-row span{color:#397354;font-size:13px;font-weight:700}
+.conference-agenda-row.is-release{background:#eaf2eb;padding-right:12px;padding-left:12px}
+.conference-programme-footnote{margin:15px 0 0;color:#567063;font-size:12px;line-height:1.5}
 .conference-attend{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:55px;padding:52px max(32px,calc((100vw - 1200px)/2)) 58px;background:#f8faf7}
 .conference-attend-title>p:first-child{margin:0 0 13px;color:#b45c3a;font-size:13px;font-weight:700}
 .conference-attend-title>p:not(:first-child){max-width:430px;margin:16px 0 0;color:#567063;font-size:14px;line-height:1.65}
@@ -81,8 +99,8 @@ body{margin:0;background:#f8faf7}
 .conference-footer span{font:600 17px "Space Grotesk",Arial,sans-serif;white-space:nowrap}
 .conference-footer p{max-width:450px;margin:0;color:#a9c4b0;font-size:12px;line-height:1.5}
 .conference-footer a{font-size:12px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-@media(max-width:900px){.conference-nav-links{gap:14px}.conference-nav-links a{font-size:11px}.conference-nav-actions{gap:14px}.conference-programme{gap:42px}}
-@media(max-width:700px){.conference-nav{min-height:64px;padding:10px 20px}.conference-brand{font-size:17px}.conference-brand img{width:36px;height:36px}.conference-nav-links{display:none}.conference-nav-actions{gap:12px}.conference-nav-actions a{font-size:11px}.conference-hero{min-height:290px}.conference-hero-content{width:calc(100% - 40px);padding:42px 0 34px}.conference-edition{font-size:12px}.conference-hero h1{font-size:36px}.conference-hero-theme{font-size:19px}.conference-facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 20px}.conference-facts>div{padding:13px 15px 14px 0}.conference-facts>div+div{padding-left:15px}.conference-facts>div:nth-child(2){border-right:0}.conference-facts>div:nth-child(-n+2){border-bottom:1px solid #cbdccf}.conference-facts dd{font-size:13px}.conference-overview{display:block;width:calc(100% - 40px);padding:38px 0 42px}.conference-section-head h2,.conference-people-intro h2,.conference-attend h2{font-size:25px}.conference-overview-body>p{margin-top:12px;font-size:14px}.conference-theme-list{grid-template-columns:1fr}.conference-theme-list li{font-size:12px}.conference-people{padding:42px 20px 46px}.conference-people-intro{display:block;margin-bottom:16px}.conference-speaker-label{margin-top:24px;font-size:21px}.conference-people-list{display:block}.conference-person{grid-template-columns:78px minmax(0,1fr);gap:14px;padding:17px 0}.conference-person-photo{width:78px;height:78px}.conference-person h3{font-size:18px}.conference-person-title{font-size:12px}.conference-person-bio{font-size:12px}.conference-programme{display:block;padding:42px 20px 44px}.conference-programme h2{font-size:25px}.conference-programme-note{margin-top:22px}.conference-attend{display:block;padding:44px 20px 50px}.conference-attend-facts{margin-top:22px}.conference-footer{flex-wrap:wrap;padding:26px 20px}.conference-footer p{order:3;width:100%}}
+@media(max-width:900px){.conference-nav-links{gap:14px}.conference-nav-links a{font-size:11px}.conference-nav-actions{gap:14px}}
+@media(max-width:700px){.conference-nav{min-height:64px;padding:10px 20px}.conference-brand{font-size:17px}.conference-brand img{width:36px;height:36px}.conference-nav-links{display:none}.conference-nav-actions{gap:12px}.conference-nav-actions a{font-size:11px}.conference-hero{min-height:290px}.conference-hero-content{width:calc(100% - 40px);padding:42px 0 34px}.conference-edition{font-size:12px}.conference-hero h1{font-size:36px}.conference-hero-theme{font-size:19px}.conference-facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 20px}.conference-facts>div{padding:13px 15px 14px 0}.conference-facts>div+div{padding-left:15px}.conference-facts>div:nth-child(2){border-right:0}.conference-facts>div:nth-child(-n+2){border-bottom:1px solid #cbdccf}.conference-facts dd{font-size:13px}.conference-overview{display:block;width:calc(100% - 40px);padding:38px 0 42px}.conference-section-head h2,.conference-people-intro h2,.conference-attend h2{font-size:25px}.conference-overview-body>p{margin-top:12px;font-size:14px}.conference-theme-list{grid-template-columns:1fr}.conference-theme-list li{font-size:12px}.conference-people{padding:42px 20px 46px}.conference-people-intro{display:block;margin-bottom:16px}.conference-speaker-label{margin-top:24px;font-size:21px}.conference-people-list{display:block}.conference-person{grid-template-columns:78px minmax(0,1fr);gap:14px;padding:17px 0}.conference-person-photo{width:78px;height:78px}.conference-person h3{font-size:18px}.conference-person-title{font-size:12px}.conference-person-bio{font-size:12px}.conference-programme{padding:38px 20px 42px}.conference-programme-heading{align-items:start;flex-direction:column}.conference-programme h2{font-size:25px}.conference-agenda-row{grid-template-columns:94px minmax(0,1fr);gap:10px}.conference-agenda-row>div{display:block}.conference-agenda-row span{display:block;margin-top:5px}.conference-agenda-row strong{font-size:13px}.conference-attend{display:block;padding:44px 20px 50px}.conference-attend-facts{margin-top:22px}.conference-footer{flex-wrap:wrap;padding:26px 20px}.conference-footer p{order:3;width:100%}}
 @media(max-width:390px){.conference-nav-actions a{max-width:85px;text-align:right;line-height:1.25}.conference-hero h1{font-size:32px}.conference-hero-theme{font-size:17px}.conference-hero-meta{display:block}.conference-hero-meta span{display:block}.conference-hero-meta span+span{margin-top:7px}.conference-attend-facts>div{grid-template-columns:95px minmax(0,1fr)}}
 @media(max-width:360px){.conference-nav-actions a{display:flex;align-items:center;justify-content:center;width:28px;height:34px;max-width:none;padding:0;overflow:hidden;font-size:0}.conference-nav-actions a::before{content:"←";font-size:20px;line-height:1}}
 @media(max-width:700px){.conference-organizer{gap:13px;padding:15px 16px}.conference-organizer>img{width:48px;height:48px}.conference-organizer-name strong{font-size:21px}.conference-organizer a{font-size:12px}}

@@ -41,11 +41,14 @@ test("Activities is a disclosure with independent pages and a legacy redirect", 
   assert.match(page, /page==="blog"&&<BlogArchive/);
 });
 
-test("workshop preview marks unconfirmed logistics and speakers as pending", async () => {
+test("workshop preview shows the handbook's confirmed logistics", async () => {
   const preview = await readFile(new URL("../app/workshops.tsx", import.meta.url), "utf8");
-  assert.match(preview, /ANative 2026 Workshop/);
-  assert.match(preview, /Agent-Native Research: Multi-Agent Collaboration for Scientific Discovery/);
-  assert.doesNotMatch(preview, /SPEAKERS|嘉宾/);
+  assert.match(preview, /ANative Workshop 2026/);
+  assert.match(preview, /Agent-Native Research: Multi-Agent Collaboration and Scientific Discovery/);
+  assert.match(preview, /08:30–18:00/);
+  assert.match(preview, /Room 1028, School of Computer Science and Technology/);
+  assert.match(preview, /OptHarness/);
+  assert.doesNotMatch(preview, /IN PLANNING|Programme to follow|not yet final/);
   assert.doesNotMatch(preview, /↗|↘/);
   assert.match(preview, /https:\/\/www\.wjx\.top\/vm\/tN65GTj\.aspx/);
   assert.match(preview, /Register now/);
@@ -61,19 +64,30 @@ test("workshop links to a standalone conference preview with local portraits", a
   ]);
   assert.match(preview, /href="\/anative-2026-workshop\.html"/);
   assert.match(html, /assets\/anativeWorkshop-[^" ]+\.js/);
-  assert.match(html, /ANative 2026 Workshop/);
+  assert.match(html, /ANative Workshop 2026/);
   assert.match(legacy, /url=anative-2026-workshop\.html/);
-  for (const name of ["Zaiqiao Meng", "Iadh Ounis", "Ke Yuan", "Zhaochun Ren", "Xi Zhang", "Zhaohan Meng", "Qiang Zhang", "Fajie Yuan", "Peijie Zhou", "Zhikang Wang", "Xiao Wang", "Haibin Ling"]) {
+  for (const name of ["Zaiqiao Meng", "Iadh Ounis", "Ke Yuan", "Zhaochun Ren", "Xi Zhang", "Zhaohan Meng", "Lei Zhang", "Jinyuan Fang", "Fajie Yuan", "Peijie Zhou", "Zhikang Wang", "Haibin Ling"]) {
     assert.ok(conference.includes(name), `${name} appears on the conference page`);
   }
-  assert.doesNotMatch(conference, /Siwei Liu|刘思危/);
+  assert.doesNotMatch(conference, /Siwei Liu|刘思危|Qiang Zhang|Xiao Wang/);
   assert.match(page, /nameEn:"Siwei Liu"/);
-  assert.match(conference, /The programme and presentation details will be announced when confirmed/);
-  assert.match(conference, /name: "Zaiqiao Meng", nameZh: "蒙在桥"/);
+  assert.doesNotMatch(conference, /Coming soon|details will be announced when confirmed/);
+  assert.match(conference, /08:30–09:00/);
+  assert.match(conference, /17:35–17:55/);
+  assert.match(conference, /17:55–18:00/);
+  assert.match(conference, /Will We All Soon Have a Personal AI Investment Advisor/);
+  assert.match(conference, /从推荐到人机协作/);
+  assert.match(conference, /无标注学习组织的语言：从 H&amp;E、多重成像到 AI 智能体|无标注学习组织的语言：从 H&E、多重成像到 AI 智能体/);
+  assert.match(conference, /从二维到三维：空间多组学智能整合与重建/);
+  assert.match(conference, /OptHarness: A New Open-Source Framework/);
+  assert.match(conference, /Room 1028, School of Computer Science and Technology/);
+  assert.match(conference, /ANative-Workshop-2026-Handbook\.pdf/);
   assert.match(conference, /<h3 className="conference-speaker-label">\{t\("Invited Speakers", "特邀报告嘉宾"\)\}<\/h3>/);
   assert.doesNotMatch(conference, /className="conference-person-(?:role|secondary)"/);
   assert.match(conference, /Head of School of Computing Science · Professor of Information Retrieval, University of Glasgow/);
   assert.match(conference, /Chair Professor · IEEE Fellow, Westlake University/);
+  assert.match(conference, /PhD student in Computing Science at the University of Glasgow/);
+  assert.match(conference, /格拉斯哥大学计算机科学博士研究生/);
   assert.match(conference, /Huazhong University of Science and Technology, Wuhan/);
   assert.match(conference, /className="conference-organizer"/);
   assert.match(conference, /<strong>ANative Lab<\/strong>/);
@@ -81,7 +95,8 @@ test("workshop links to a standalone conference preview with local portraits", a
   assert.match(conference, /https:\/\/www\.wjx\.top\/vm\/tN65GTj\.aspx/);
   assert.match(conference, /Register for the workshop/);
   assert.match(page, /className="home-event-register"/);
-  for (const file of ["iadh-ounis.jpg", "ke-yuan.jpg", "zhaochun-ren.jpeg", "zhaohan-meng.jpg", "qiang-zhang.jpg", "fajie-yuan.jpg", "peijie-zhou.jpg", "zhikang-wang.jpg", "xiao-wang.jpg", "haibin-ling.jpg"]) {
+  await access(new URL("../dist-pages/conference/ANative-Workshop-2026-Handbook.pdf", import.meta.url));
+  for (const file of ["iadh-ounis.jpg", "ke-yuan.jpg", "zhaochun-ren.jpeg", "zhaohan-meng.jpg", "fajie-yuan.jpg", "peijie-zhou.jpg", "zhikang-wang.jpg", "haibin-ling.jpg", "lei-zhang.png"]) {
     await access(new URL(`../dist-pages/conference/${file}`, import.meta.url));
   }
 });

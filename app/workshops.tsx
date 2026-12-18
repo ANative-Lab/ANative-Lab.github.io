@@ -19,8 +19,9 @@ const questions = [
 
 const formats = [
   { en: "Research talks", zh: "研究报告" },
-  { en: "Poster exchange", zh: "海报交流" },
-  { en: "Roundtable discussion", zh: "专题圆桌" },
+  { en: "Poster viewing", zh: "海报交流" },
+  { en: "Open-source project release", zh: "开源项目发布" },
+  { en: "Academic exchange", zh: "学术交流" },
 ] as const;
 
 export default function WorkshopsPreview({zh}: {zh: boolean}) {
@@ -34,31 +35,31 @@ export default function WorkshopsPreview({zh}: {zh: boolean}) {
 
       <article className="workshop-event" aria-labelledby="workshop-event-title">
         <div className="workshop-event-main">
-          <div className="workshop-event-label"><span>01 / {zh ? "筹备中" : "IN PLANNING"}</span><span>ANATIVE LAB · 2026</span></div>
-          <h2 id="workshop-event-title">{zh ? "ANative 2026 学术研讨会" : "ANative 2026 Workshop"}</h2>
-          <p className="workshop-theme">{zh ? "智能体原生科研：多智能体协同与科学发现" : "Agent-Native Research: Multi-Agent Collaboration for Scientific Discovery"}</p>
-          <p className="workshop-description">{zh ? "围绕智能体如何获取知识、协同推理并执行研究任务，探讨从模型输出到可验证科学发现的路径。" : "Exploring how agents acquire knowledge, reason together, and carry out research tasks, from model outputs to verifiable scientific discovery."}</p>
+          <div className="workshop-event-label"><span>01 / {zh ? "正式议程" : "PROGRAMME ANNOUNCED"}</span><span>ANATIVE LAB · 2026</span></div>
+          <h2 id="workshop-event-title">{zh ? "ANative 2026 学术研讨会" : "ANative Workshop 2026"}</h2>
+          <p className="workshop-theme">{zh ? "智能体原生科研：多智能体协同与科学发现" : "Agent-Native Research: Multi-Agent Collaboration and Scientific Discovery"}</p>
+          <p className="workshop-description">{zh ? "十场特邀报告、海报交流与 OptHarness 开源项目发布，连接智能体研究与生命科学中的实际问题。" : "Ten invited talks, poster viewing, and the OptHarness open-source release connect agent research with practical questions in the life sciences."}</p>
           <a className="workshop-conference-link" href="/anative-2026-workshop.html">{zh ? "查看研讨会详情" : "Explore the workshop"}</a>
         </div>
         <dl className="workshop-facts">
-          <div><dt>{zh ? "日期" : "DATE"}</dt><dd>{zh ? "2026年12月21日" : "21 December 2026"}</dd></div>
-          <div><dt>{zh ? "会场" : "VENUE"}</dt><dd>{zh ? "华中科技大学，武汉" : "Huazhong University of Science and Technology, Wuhan"}</dd></div>
+          <div><dt>{zh ? "时间" : "DATE & TIME"}</dt><dd>{zh ? "2026年12月21日 08:30–18:00" : "21 December 2026, 08:30–18:00"}</dd></div>
+          <div><dt>{zh ? "会场" : "VENUE"}</dt><dd>{zh ? "华中科技大学计算机科学与技术学院 1028 会议室，武汉" : "Room 1028, School of Computer Science and Technology, HUST, Wuhan"}</dd></div>
           <div><dt>{zh ? "报名" : "REGISTRATION"}</dt><dd><a className="workshop-registration-link" href={registrationUrl} target="_blank" rel="noopener noreferrer">{zh ? "立即报名" : "Register now"}</a></dd></div>
         </dl>
       </article>
 
       <section className="workshop-topics" aria-labelledby="workshop-topics-title">
-        <div className="workshop-topics-heading"><div><p>02 / {zh ? "拟讨论方向" : "PROPOSED THEMES"}</p><h2 id="workshop-topics-title">{zh ? "关注议题" : "Research themes"}</h2></div><span>{zh ? "议程待定" : "Programme to follow"}</span></div>
+        <div className="workshop-topics-heading"><div><p>02 / {zh ? "会议主题" : "WORKSHOP THEMES"}</p><h2 id="workshop-topics-title">{zh ? "关注议题" : "Research themes"}</h2></div><a href="/anative-2026-workshop.html#programme">{zh ? "查看完整议程" : "View full programme"}</a></div>
         <div className="workshop-topics-grid">{topics.map(topic => <div key={topic.number}><span>{topic.number}</span><h3>{zh ? topic.zh : topic.en}</h3><p>{zh ? topic.detailZh : topic.detailEn}</p></div>)}</div>
       </section>
 
       <section className="workshop-questions" aria-labelledby="workshop-questions-title">
-        <div className="workshop-questions-heading"><p>03 / {zh ? "讨论问题" : "DISCUSSION QUESTIONS"}</p><h2 id="workshop-questions-title">{zh ? "我们期待讨论" : "Questions for the room"}</h2><span>{zh ? "拟议方向" : "Proposed topics"}</span></div>
+        <div className="workshop-questions-heading"><p>03 / {zh ? "讨论问题" : "DISCUSSION QUESTIONS"}</p><h2 id="workshop-questions-title">{zh ? "我们期待讨论" : "Questions for the room"}</h2></div>
         <ol>{questions.map(question => <li key={question.number}><span>{question.number}</span><p>{zh ? question.zh : question.en}</p></li>)}</ol>
       </section>
 
-      <section className="workshop-formats" aria-label={zh ? "拟议交流形式" : "Planned formats"}>
-        <div><span>04 / {zh ? "拟议形式" : "PLANNED FORMATS"}</span><p>{zh ? "计划结合报告、海报和圆桌讨论；具体议程待定。" : "A mix of talks, posters, and discussion is planned. The programme is not yet final."}</p></div>
+      <section className="workshop-formats" aria-label={zh ? "交流形式" : "Workshop formats"}>
+        <div><span>04 / {zh ? "交流形式" : "WORKSHOP FORMATS"}</span><p>{zh ? "特邀报告、海报交流、开源项目发布与自由学术交流。" : "Invited talks, poster viewing, an open-source project release, and academic exchange."}</p></div>
         <ul>{formats.map((format, index) => <li key={format.en}><span>0{index + 1}</span>{zh ? format.zh : format.en}</li>)}</ul>
       </section>
     </div>
